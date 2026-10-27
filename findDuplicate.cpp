@@ -18,8 +18,13 @@ public:
     }
 };
 int main() {
+    int n;
+    cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) {
+        cin >> nums[i];
+    }
     Solution s;
-    vector<int>nums={2,5,9,6,9,3,8,9,7,1};
-    cout<<s.findDuplicate(nums)<<" ";
+    cout << s.findDuplicate(nums);
     return 0;
 }
