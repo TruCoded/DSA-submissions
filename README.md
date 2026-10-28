@@ -63,6 +63,21 @@ A repository of Data Structures and Algorithms implementations in C++, containin
 
 ## 1. Sorting Algorithms
 
+| Sort | Best | Average | Worst | Extra Space | Stable? |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Bubble (with flag)** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | yes |
+| **Selection** | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | no |
+| **Insertion (Array)** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | yes |
+| **Insertion (Singly LL)** | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | no |
+| **Shell (`n/2` gaps)** | $O(n \log n)$ | depends on gaps | $O(n^2)$ | $O(1)$ | no |
+| **Merge** | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ | yes |
+| **Quick** | $O(n \log n)$ | $O(n \log n)$ | $O(n^2)$ | $O(\log n)$ | no |
+| **Heap** | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(\log n)$ / $O(1)$ | no |
+| **Radix (Array, $d$ digits, $b=10$)** | $O(d(n+b))$ | $O(d(n+b))$ | $O(d(n+b))$ | $O(n+b)$ | yes |
+| **Radix (LL, $d$ digits, $b=10$)** | $O(d(n+b))$ | $O(d(n+b))$ | $O(d(n+b))$ | $O(b)=O(1)$ | yes |
+| **Bin / Counting (keys $0..m$)** | $O(n+m)$ | $O(n+m)$ | $O(n+m)$ | $O(m)$ | yes (with chains) |
+| **Bucket ($k$ buckets)** | $O(n+k)$ | $O(n+k)$ | $O(n \log n)$ | $O(n+k)$ | no |
+
 ### [binSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/binSort.cpp)
 
 #### Description
