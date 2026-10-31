@@ -19,6 +19,7 @@ public:
             return;
         }
         queue[rear++] = val;
+        //It inserts the value at the current rear index and then increments rear.
     }
     // Remove first element
     void queueDequeue() {
