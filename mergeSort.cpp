@@ -24,6 +24,7 @@ public:
             temp.push_back(arr[right]);
             right++;
         }
+        //loop copies the sorted numbers from the temporary vector temp back into the original array arr at the exact positions
         for(int i=low; i<=high;i++){
             arr[i]=temp[i-low];
         }
