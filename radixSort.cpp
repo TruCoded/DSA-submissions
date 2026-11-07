@@ -3,6 +3,7 @@ using namespace std;
 class Solution {
 public:
     void countingSort(vector<int>& arr, int exp) {
+        //exp tells us which digit position we are currently sorting
         vector<int> output(arr.size());
         // Count array to store occurrences of each digit
         vector<int> count(10, 0);
@@ -12,7 +13,7 @@ public:
             count[digit]++;
         }
         for (int i = 1; i < 10; i++) {
-            count[i] += count[i - 1];
+            count[i] += count[i - 1]; //cumulative count
         }
         for (int i = arr.size() - 1; i >= 0; i--) {
             int digit = (arr[i] / exp) % 10;
