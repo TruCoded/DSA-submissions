@@ -25,13 +25,23 @@ void Selectk(int arr[],int low,int high,int k){
             low=pivotIndx+1;
     }
 }
-int main(){
-    int arr[]={3,2,10,5,4,7,8,9,1,6,15,11};
-    int n=sizeof(arr)/sizeof(int);
-    int k=8;
-    Selectk(arr,0,n-1,k-1);
-    cout<<"8 smallest elements: ";
-    for(int i=0;i<k;i++)
-        cout<<arr[i]<<" ";
+int main() {
+    int n;
+    cin >> n;
+    int arr[n];
+    for(int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    int k;
+    cin >> k;
+    if(k < 1 || k > n) {
+        cout << "Invalid value of k";
+        return 0;
+    }
+    Selectk(arr, 0, n - 1, k - 1);
+    cout << k << " smallest elements: ";
+    for(int i = 0; i < k; i++) {
+        cout << arr[i] << " ";
+    }
     return 0;
 }
