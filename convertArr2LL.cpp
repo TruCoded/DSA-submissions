@@ -19,7 +19,16 @@ Node* convertArr2LL(vector<int>& arr) {
     return head;
 }
 int main() {
-    vector<int> arr = {12, 5, 8, 7};
+    int n;
+    cin >> n;
+    if (n <= 0) {
+        cout << "Invalid size";
+        return 0;
+    }
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
     Node* head = convertArr2LL(arr);
     cout << head->data;
     return 0;
