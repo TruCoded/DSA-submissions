@@ -1,4 +1,4 @@
-Sum of any 2 num in arr using list:-
+//Sum of any 2 num in arr using list:-
 #include <bits/stdc++.h>
 using namespace std;
 void printsum(int arr[], int n) {
@@ -18,7 +18,7 @@ void printsum(int arr[], int n) {
             }
             int sum = arr[left] + arr[right];
             if (sum == arr[i]) {
-                cout << arr[i];
+                cout << arr[i] << " i";
                 break;
             }
             else if (sum < arr[i]) {
