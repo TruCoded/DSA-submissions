@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
@@ -11,7 +10,7 @@ struct Node {
 // Create node
 struct Node* createNode(int key) {
 
-    struct Node *node = malloc(sizeof(struct Node));
+    struct Node *node = (struct Node *)malloc(sizeof(struct Node));
 
     node->key = key;
     node->left = NULL;
