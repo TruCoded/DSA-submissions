@@ -1,8 +1,6 @@
-
 #include <iostream>
 #include <queue>
 using namespace std;
-
 struct Node {
     int data;
     Node *left, *right;
@@ -79,9 +77,9 @@ Node* deleteNode(Node* root, int value) {
     queue<Node*> q;
     q.push(root);
 
-    Node* target = NULL;
-    Node* last = NULL;
-    Node* parent = NULL;
+    Node* target = NULL; //node we want to delete.
+    Node* last = NULL; //deepest rightmost node.
+    Node* parent = NULL; //parent of last.
 
     while (!q.empty()) {
         Node* curr = q.front();
@@ -91,9 +89,9 @@ Node* deleteNode(Node* root, int value) {
             target = curr;
 
         if (curr->left != NULL) {
-            parent = curr;
-            last = curr->left;
-            q.push(curr->left);
+            parent = curr; //remember whose child we are visiting.
+            last = curr->left; //remember the latest child found.
+            q.push(curr->left); //visit that child later.
         }
 
         if (curr->right != NULL) {
