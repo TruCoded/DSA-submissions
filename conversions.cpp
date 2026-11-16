@@ -67,6 +67,56 @@ string infixToPostfix(string s) {
     return ans;
 }
 
+// 2. POSTFIX TO INFIX
+string postfixToInfix(string s) {
+    stack<string> st;
+
+    for (int i = 0; i < s.length(); i++) {
+        char ch = s[i];
+
+        if (isalnum(ch)) {
+            st.push(string(1, ch));
+        }
+        else if (isOperator(ch)) {
+            string b = st.top();
+            st.pop();
+
+            string a = st.top();
+            st.pop();
+
+            string temp = "(" + a + ch + b + ")";
+            st.push(temp);
+        }
+    }
+
+    return st.top();
+}
+
+// 3. PREFIX TO INFIX
+string prefixToInfix(string s) {
+    stack<string> st;
+
+    for (int i = s.length() - 1; i >= 0; i--) {
+        char ch = s[i];
+
+        if (isalnum(ch)) {
+            st.push(string(1, ch));
+        }
+        else if (isOperator(ch)) {
+            string a = st.top();
+            st.pop();
+
+            string b = st.top();
+            st.pop();
+
+            string temp = "(" + a + ch + b + ")";
+            st.push(temp);
+        }
+    }
+
+    return st.top();
+}
+
 
 int main() {
     string s;
