@@ -1,10 +1,10 @@
 #include<iostream>
 #include<stack>
 using namespace std;
-
 bool Paran_Match(string str){
     stack<char>s;
-    for(char ch :str){
+    for(int i=0;i<str.length();i++){
+        char ch=str[i];
         if(ch=='('||ch=='{'||ch=='['){
             s.push(ch);
         }
@@ -24,10 +24,13 @@ bool Paran_Match(string str){
     return s.empty();
 }
 int main() {
-    string expr = "{[()}";
+    string expr;
+    cout << "Enter an expression: ";
+    cin >> expr;
     if (Paran_Match(expr)) {
         cout << "Balanced\n";
-    } else {
+    }
+    else {
         cout << "Not Balanced\n";
     }
     return 0;
