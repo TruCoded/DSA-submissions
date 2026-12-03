@@ -62,8 +62,36 @@ void radixSort(Node* &head) {
     }
 
     for(int exp=1; maxNum/exp>0; exp*=10) {
-};
+        countingSort(head, exp);
+    }
+}
 
 int main() {
+    int arr[] = {170, 45, 75, 90, 802, 24, 2, 66};
+
+    Node* head = NULL;
+    Node* tail = NULL;
+
+    for(int i=0; i<8; i++) {
+        Node* p = new Node;
+        p->data = arr[i];
+        p->next = NULL;
+
+        if(head == NULL)
+            head = tail = p;
+        else {
+            tail->next = p;
+            tail = p;
+        }
+    }
+
+    radixSort(head);
+
+    Node* temp = head;
+    while(temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+
     return 0;
 }
