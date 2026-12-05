@@ -24,7 +24,25 @@ void insertionSortDLL(Node* head) {
 }
 int main() {
     int n, x;
-
-int main() {
+    cin >> n;
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    for (int i = 0; i < n; i++) {
+        cin >> x;
+        Node* temp = new Node(x);
+        if (head == nullptr) {
+            head = tail = temp;
+        } else {
+            tail->next = temp;
+            temp->prev = tail;
+            tail = temp;
+        }
+    }
+    insertionSortDLL(head);
+    Node* p = head;
+    while (p != nullptr) {
+        cout << p->data << " ";
+        p = p->next;
+    }
     return 0;
 }
