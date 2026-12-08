@@ -18,8 +18,11 @@ A repository of Data Structures and Algorithms implementations in C++, containin
   - [mergeSort.cpp](#mergesortcpp)
   - [quickSort.cpp](#quicksortcpp)
   - [radixSort.cpp](#radixsortcpp)
+  - [radixSortLL.cpp](#radixsortllcpp)
   - [selectionSort.cpp](#selectionsortcpp)
   - [selectionSortLL.cpp](#selectionsortllcpp)
+  - [shellSort.cpp](#shellsortcpp)
+  - [doublySort.cpp](#doublysortcpp)
 - [2. Linked Lists](#2-linked-lists)
   - [convertArr2LL.cpp](#convertarr2llcpp)
   - [traversalLL.cpp](#traversalllcpp)
@@ -36,6 +39,9 @@ A repository of Data Structures and Algorithms implementations in C++, containin
   - [queueLL.cpp](#queuellcpp)
   - [circularQueue.cpp](#circularqueuecpp)
   - [circularQueueLL..cpp](#circularqueuellcpp)
+  - [paranthesis.cpp](#paranthesiscpp)
+  - [conversions.cpp](#conversionscpp)
+  - [conversionsOfOrders.cpp](#conversionsoforderscpp)
 - [4. Trees & Balanced Trees](#4-trees--balanced-trees)
   - [BT.cpp](#btcpp)
   - [BST.cpp](#bstcpp)
@@ -57,7 +63,7 @@ A repository of Data Structures and Algorithms implementations in C++, containin
 
 - **Language:** C++ (C++11 / C++14 standard compliant)
 - **Standard Library:** Uses standard I/O streams (`<iostream>`, `<cstdio>`), STL containers (`<vector>`, `<queue>`, `<algorithm>`), and `<bits/stdc++.h>`.
-- **Focus Areas:** Elementary and Advanced Sorting, Linear Data Structures (Contiguous and Pointer-Based), Non-linear Data Structures (Hierarchical Trees, Self-balancing Trees, Priority Queues), and classic two-pointer / divide-and-conquer problem solving.
+- **Focus Areas:** Elementary and Advanced Sorting, Linear Data Structures (Contiguous and Pointer-Based), Stack Applications (Parenthesis Matching, Infix/Prefix/Postfix Expression Conversions), Non-linear Data Structures (Hierarchical Trees, Self-balancing Trees, Priority Queues), and classic two-pointer / divide-and-conquer problem solving.
 
 ---
 
