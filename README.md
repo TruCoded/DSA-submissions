@@ -84,7 +84,7 @@ A repository of Data Structures and Algorithms implementations in C++, containin
 | **Bin / Counting (keys $0..m$)** | $O(n+m)$ | $O(n+m)$ | $O(n+m)$ | $O(m)$ | yes (with chains) |
 | **Bucket ($k$ buckets)** | $O(n+k)$ | $O(n+k)$ | $O(n \log n)$ | $O(n+k)$ | no |
 
-### [binSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/binSort.cpp)
+### [binSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/binSort.cpp)
 
 #### Description
 Implements the Bin Sort (or basic Counting Sort for non-negative integers). It determines the maximum value present in the input array, dynamically sizes a frequency array (bin) to count occurrences of each element, and reconstructs the array in non-decreasing order by writing out elements based on their frequencies.
@@ -97,10 +97,10 @@ Implements the Bin Sort (or basic Counting Sort for non-negative integers). It d
 
 #### Complexity
 - **Time Complexity:**
-  - Best Case: O(N + M)
-  - Average Case: O(N + M)
-  - Worst Case: O(N + M) where N is the number of elements and M is the maximum value.
-- **Space Complexity:** O(M) auxiliary space for the frequency bucket array.
+  - Best Case: O(N + max)
+  - Average Case: O(N + max)
+  - Worst Case: O(N + max) where N is the number of elements and max is the maximum value.
+- **Space Complexity:** O(max) auxiliary space for the frequency bucket array.
 
 #### Test Cases
 - **Test Case 1:**
@@ -112,10 +112,11 @@ Implements the Bin Sort (or basic Counting Sort for non-negative integers). It d
 
 ---
 
-### [bubbleSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/bubbleSort.cpp)
+### [bubbleSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/bubbleSort.cpp)
 
 #### Description
-Implements an optimized Bubble Sort on an array with an early-exit optimization. In each pass, adjacent elements are compared and swapped if they are out of order, bubbling the largest unsorted element to its correct position at the end. An early termination flag `didSwap` stops execution if a pass makes zero swaps.
+We compare adjacent elements and swap them if they are in the wrong order. After every pass, the largest unsorted element moves to the end, like a bubble rising to the surface.
+An early termination flag `didSwap` stops execution if a pass makes zero swaps.
 
 #### Algorithm
 1. Loop i from N - 1 down to 0 representing the boundary of unsorted elements.
@@ -160,7 +161,7 @@ Implements an optimized Bubble Sort on an array with an early-exit optimization.
 
 ---
 
-### [bubbleSortLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/bubbleSortLL.cpp)
+### [bubbleSortLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/bubbleSortLL.cpp)
 
 #### Description
 Implements Bubble Sort directly on a Singly Linked List by swapping node data values. Traverses the linked list nodes, comparing `p->data` with `p->next->data`, and applies the early termination flag if no swaps occur across a pass.
