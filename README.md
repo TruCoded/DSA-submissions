@@ -209,7 +209,7 @@ Implements Bubble Sort directly on a Singly Linked List by swapping node data va
 
 ---
 
-### [bucketSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/bucketSort.cpp)
+### [bucketSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/bucketSort.cpp)
 
 #### Description
 Implements Bucket Sort for integer values by distributing array elements into k buckets based on normalized value ranges, sorting each bucket independently using `std::sort`, and concatenating all buckets back into the original array.
@@ -223,9 +223,9 @@ Implements Bucket Sort for integer values by distributing array elements into k 
 
 #### Complexity
 - **Time Complexity:**
-  - Best Case: O(N + k) (uniformly distributed)
-  - Average Case: O(N + N^2/k + k) (or O(N) when uniformly distributed with k ~ N)
-  - Worst Case: O(N^2) (all elements cluster in a single bucket)
+  - Best Case: O(N + k) (uniformly distributed elements across buckets with small bucket sizes)
+  - Average Case: O(N + k) when k ~ N (or O(N + k + Σ(b_i log b_i)) where b_i is bucket size)
+  - Worst Case: O(N log N) when all elements cluster into a single bucket (sorted via `std::sort` / Introsort, not O(N^2) insertion sort)
 - **Space Complexity:** O(N + k) auxiliary storage for the buckets.
 
 #### Test Cases
@@ -238,7 +238,7 @@ Implements Bucket Sort for integer values by distributing array elements into k 
 
 ---
 
-### [heapSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20%281%29/DSA-submissions-main/heapSort.cpp)
+### [heapSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/heapSort.cpp)
 
 #### Description
 Implements the 1-based indexing in-place Heap Sort algorithm using a binary max-heap. It first converts the array into a max heap (`BuildHeap`), then repeatedly swaps the root (maximum element) with the last unsorted element and restores the heap property using `algo` (max-heapify).
