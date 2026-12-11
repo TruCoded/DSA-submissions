@@ -283,7 +283,7 @@ Implements the 1-based indexing in-place Heap Sort algorithm using a binary max-
 
 ---
 
-### [insertionSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/insertionSort.cpp)
+### [insertionSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/insertionSort.cpp)
 
 #### Description
 Implements the classic array-based Insertion Sort. Divides the array virtually into sorted and unsorted subarrays; elements from the unsorted part are picked and placed at the correct position in the sorted part by continually shifting/swapping adjacent elements backwards.
@@ -326,7 +326,7 @@ Implements the classic array-based Insertion Sort. Divides the array virtually i
 
 ---
 
-### [insertionSortLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/insertionSortLL.cpp)
+### [insertionSortLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/insertionSortLL.cpp)
 
 #### Description
 Performs an in-place Insertion Sort on a Singly Linked List. Uses a nested pointer traversal to compare the current node `i` against preceding nodes `j` starting from `head` up to `i`, swapping their data values when an inversion is detected.
@@ -339,8 +339,7 @@ Performs an in-place Insertion Sort on a Singly Linked List. Uses a nested point
 
 #### Complexity
 - **Time Complexity:**
-  - Best Case: O(N)
-  - Average / Worst Case: O(N^2)
+  - Best / Average / Worst Case: O(N^2) (unlike array-based insertion sort which breaks early on sorted inputs in O(N), this pointer implementation traverses `j` from `head` to `i` unconditionally without an early break, executing N(N - 1) / 2 comparisons in all cases).
 - **Space Complexity:** O(1) auxiliary space.
 
 #### Test Cases
@@ -367,7 +366,7 @@ Performs an in-place Insertion Sort on a Singly Linked List. Uses a nested point
 
 ---
 
-### [mergeSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/mergeSort.cpp)
+### [mergeSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/mergeSort.cpp)
 
 #### Description
 Implements the Divide and Conquer Merge Sort algorithm on an `std::vector<int>`. Recursively divides the array into two halves, sorts both halves, and then merges them back into sorted order using a temporary vector.
