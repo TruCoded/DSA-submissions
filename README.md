@@ -539,6 +539,78 @@ Applies Selection Sort on a Singly Linked List by repeatedly scanning the remain
 
 ---
 
+### [radixSortLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/radixSortLL.cpp)
+
+#### Description
+Implements Radix Sort directly on a Singly Linked List using 10 bucket linked chains (digits 0–9). Processes elements digit-by-digit from least significant digit (LSD) to most significant digit, distributing nodes into digit buckets and reconnecting them into a single list.
+
+#### Algorithm
+1. Convert input vector into a linked list using `convertArr2LL`.
+2. Find the maximum value in the list to determine maximum digits.
+3. For each digit exponent `exp = 1, 10, 100...`:
+   - Initialize 10 bucket head and tail pointers: `bucketHead[10] = {nullptr}`, `bucketTail[10] = {nullptr}`.
+   - Traverse the list, extract `digit = (curr->data / exp) % 10`, and append node `curr` to bucket `digit`.
+   - Concatenate non-empty buckets sequentially to form the new linked list.
+4. Return sorted linked list head.
+
+#### Complexity
+- **Time Complexity:** $O(d \cdot (N + b))$ where $d$ is number of digits in the maximum element, $N$ is number of nodes, and $b = 10$ is base.
+- **Space Complexity:** $O(b) = O(1)$ auxiliary pointer storage for bucket heads and tails.
+
+#### Test Cases
+- **Input:** `[170, 45, 75, 90, 802, 24, 2, 66]`
+- **Output:** `2 24 45 66 75 90 170 802`
+
+---
+
+### [doublySort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/doublySort.cpp)
+
+#### Description
+Implements Selection Sort on a Doubly Linked List by maintaining forward and backward pointers, scanning the unsorted segment for the minimum element, and swapping node values.
+
+#### Algorithm
+1. Outer pointer `i` begins at `head`.
+2. For each node `i`, set `mini = i`.
+3. Inner pointer `j` scans from `i->next` to the end of the doubly linked list:
+   - If `j->data < mini->data`, update `mini = j`.
+4. Swap values between `i` and `mini`.
+5. Advance `i = i->next`.
+
+#### Complexity
+- **Time Complexity:** $O(N^2)$ in all cases.
+- **Space Complexity:** $O(1)$ in-place swapping.
+
+#### Test Cases
+- **Input:** `5 -> 3 -> 8 -> 1 -> 2`
+- **Output:** `1 -> 2 -> 3 -> 5 -> 8`
+
+---
+
+### [shellSort.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/shellSort.cpp)
+
+#### Description
+Implements Shell Sort, a generalized gapped Insertion Sort that compares and swaps elements separated by a diminishing gap (`n / 2`, `n / 4`, ..., `1`) before completing with a final standard pass at `gap = 1`.
+
+#### Algorithm
+1. Initialize `gap = n / 2` and halve `gap /= 2` each pass until `gap >= 1`.
+2. For `j = gap` to `n - 1`:
+   - Step backwards with `i = j - gap` while `i >= 0` in strides of `gap`:
+     - If `a[i + gap] >= a[i]`, break out of the inner loop early.
+     - Otherwise, swap `a[i + gap]` and `a[i]`.
+
+#### Complexity
+- **Time Complexity:**
+  - Best Case: O(N log N)
+  - Average Case: Depends on gap sequence
+  - Worst Case: O(N^2) (for `gap = n / 2` halving)
+- **Space Complexity:** O(1) in-place sorting.
+
+#### Test Cases
+- **Input:** `n = 6`, `a = {23, 29, 15, 19, 31, 7}`
+- **Output:** `7 15 19 23 29 31 `
+
+---
+
 ## 2. Linked Lists
 
 ### [convertArr2LL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/convertArr2LL.cpp)
