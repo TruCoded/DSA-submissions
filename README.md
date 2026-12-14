@@ -613,7 +613,7 @@ Implements Shell Sort, a generalized gapped Insertion Sort that compares and swa
 
 ## 2. Linked Lists
 
-### [convertArr2LL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/convertArr2LL.cpp)
+### [convertArr2LL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/convertArr2LL.cpp)
 
 #### Description
 Demonstrates how to construct a Singly Linked List dynamically from an `std::vector<int>` and access its root element.
@@ -641,7 +641,7 @@ Demonstrates how to construct a Singly Linked List dynamically from an `std::vec
 
 ---
 
-### [traversalLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/traversalLL.cpp)
+### [traversalLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/traversalLL.cpp)
 
 #### Description
 Converts an array into a Singly Linked List, prints all node values sequentially, and computes the total count (length) of the list.
@@ -669,7 +669,7 @@ Converts an array into a Singly Linked List, prints all node values sequentially
 
 ---
 
-### [singlyLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/singlyLL.cpp)
+### [singlyLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/singlyLL.cpp)
 
 #### Description
 A comprehensive, interactive, menu-driven Singly Linked List implementation providing complete CRUD (Create, Read, Update, Delete) functionality covering boundary and positional operations:
@@ -716,7 +716,7 @@ A comprehensive, interactive, menu-driven Singly Linked List implementation prov
 
 ---
 
-### [doublyLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/doublyLL.cpp)
+### [doublyLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/doublyLL.cpp)
 
 #### Description
 A full-featured, menu-driven Doubly Linked List (DLL) program. Each node maintains both `next` and `back` (previous) pointers. Supports comprehensive insertion and deletion routines at head, tail, specific indices, 1-based positions, and relative to node values.
