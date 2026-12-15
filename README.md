@@ -752,7 +752,7 @@ A full-featured, menu-driven Doubly Linked List (DLL) program. Each node maintai
 
 ---
 
-### [reverseSingly.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/reverseSingly.cpp)
+### [reverseSingly.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/reverseSingly.cpp)
 
 #### Description
 Reverses a Singly Linked List iteratively using the classic three-pointer technique (`prev`, `current`, `nextnode`) in a single pass without extra memory.
@@ -793,7 +793,7 @@ Reverses a Singly Linked List iteratively using the classic three-pointer techni
 
 ---
 
-### [reverseDoubly.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/reverseDoubly.cpp)
+### [reverseDoubly.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/reverseDoubly.cpp)
 
 #### Description
 In-place reversal of a Doubly Linked List by swapping the `next` and `back` pointers of every node during a single forward pass.
@@ -835,7 +835,7 @@ In-place reversal of a Doubly Linked List by swapping the `next` and `back` poin
 
 ---
 
-### [listsBasicFunctions.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/listsBasicFunctions.cpp)
+### [listsBasicFunctions.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/listsBasicFunctions.cpp)
 
 #### Description
 Demonstrates fundamental list operations implemented on a fixed-size contiguous array: linear search, inserting an element immediately after a specified key, and deleting an occurrence of a key by shifting elements leftward.
