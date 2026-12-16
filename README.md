@@ -868,7 +868,7 @@ Demonstrates fundamental list operations implemented on a fixed-size contiguous 
 
 ---
 
-### [kthSmallestLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/kthSmallestLL.cpp)
+### [kthSmallestLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/kthSmallestLL.cpp)
 
 #### Description
 Finds the k-th smallest element in a Singly Linked List using the Quickselect algorithm applied via node pointers. Selects a pivot node, partitions the linked list around it, and narrows the search range based on the pivot's 0-indexed position.
@@ -918,7 +918,7 @@ Finds the k-th smallest element in a Singly Linked List using the Quickselect al
 
 ## 3. Stacks & Queues
 
-### [stackArr.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/stackArr.cpp)
+### [stackArr.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/stackArr.cpp)
 
 #### Description
 Array-based implementation of a LIFO (Last-In-First-Out) Stack inside the `ArrayStack` class with overflow and underflow protection and a complete interactive CLI.
@@ -954,7 +954,7 @@ Array-based implementation of a LIFO (Last-In-First-Out) Stack inside the `Array
 
 ---
 
-### [stackLL..cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/stackLL..cpp)
+### [stackLL..cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/stackLL..cpp)
 
 #### Description
 Linked-list-based Stack (`LinkedStack`) that dynamically grows and shrinks without fixed capacity constraints. Insertions and removals occur at the head node (`top`).
@@ -985,7 +985,7 @@ Linked-list-based Stack (`LinkedStack`) that dynamically grows and shrinks witho
 
 ---
 
-### [queue.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/queue.cpp)
+### [queue.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/queue.cpp)
 
 #### Description
 Linear array-based Queue (FIFO). Operates with `front` fixed at index `0` and elements shifted leftward on every dequeue operation.
