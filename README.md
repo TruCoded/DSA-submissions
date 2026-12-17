@@ -1015,7 +1015,7 @@ Linear array-based Queue (FIFO). Operates with `front` fixed at index `0` and el
 
 ---
 
-### [queueLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/queueLL.cpp)
+### [queueLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/queueLL.cpp)
 
 #### Description
 Capacity-bounded Queue implemented via a Singly Linked List with `front` and `rear` pointers, ensuring O(1) enqueue and dequeue operations while enforcing maximum capacity.
@@ -1043,7 +1043,7 @@ Capacity-bounded Queue implemented via a Singly Linked List with `front` and `re
 
 ---
 
-### [circularQueue.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/circularQueue.cpp)
+### [circularQueue.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/circularQueue.cpp)
 
 #### Description
 Implements an Array-based Circular Queue using modular arithmetic. Solves the wasted space / shift overhead problem of linear queues by wrapping indices using `(index + 1) % cap`.
@@ -1078,7 +1078,7 @@ Implements an Array-based Circular Queue using modular arithmetic. Solves the wa
 
 ---
 
-### [circularQueueLL..cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/circularQueueLL..cpp)
+### [circularQueueLL..cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/circularQueueLL..cpp)
 
 #### Description
 Linked-list queue implementation maintaining `front` and `rear` pointers with explicit dynamic memory deallocation upon dequeue and destruction.
@@ -1106,6 +1106,31 @@ Linked-list queue implementation maintaining `front` and `rear` pointers with ex
 
 ---
 
+### [paranthesis.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/paranthesis.cpp)
+
+#### Description
+Validates whether brackets and parentheses in an expression are properly balanced and symmetrically nested using a LIFO stack (`std::stack<char>`). Handles three distinct bracket varieties: round parentheses `()`, curly braces `{}`, and square brackets `[]`. Detects mismatches, premature closing brackets (stack underflow), and incomplete expressions with unclosed opening brackets.
+
+#### Algorithm
+1. Initialize an empty character stack `s`.
+2. Iterate through each character `ch` of string `str`:
+   - If `ch` is an opening delimiter (`'('`, `'{'`, or `'['`), push `ch` onto stack `s`.
+   - If `ch` is a closing delimiter (`')'`, `'}'`, or `']'`):
+     - If stack `s` is empty, return `false` (premature closing bracket without matching opening bracket).
+     - Retrieve top character `topchar = s.top()` and pop `s`.
+     - Check bracket compatibility:
+       - If `ch == ')'` and `topchar != '('`, return `false`.
+       - If `ch == '}'` and `topchar != '{'`, return `false`.
+       - If `ch == ']'` and `topchar != '['`, return `false`.
+3. After examining the entire string, return `s.empty()` (`true` if all open brackets were closed, `false` if unclosed brackets remain).
+
+#### Complexity
+- **Time Complexity:** O(N) linear time, where N is the length of the expression string (each character is inspected and pushed/popped at most once).
+- **Space Complexity:** O(N) worst-case auxiliary space for the stack (e.g., when all characters are opening brackets).
+
+#### Test Cases
+- **Test Case 1 (Balanced Expression):**
+  - **Input:**
 ## 4. Trees & Balanced Trees
 
 ### [BT.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/BT.cpp)
