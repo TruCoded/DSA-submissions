@@ -1131,6 +1131,81 @@ Validates whether brackets and parentheses in an expression are properly balance
 #### Test Cases
 - **Test Case 1 (Balanced Expression):**
   - **Input:**
+    ```text
+    Enter an expression: {[()()]}
+    ```
+  - **Output:**
+    ```text
+    Balanced
+    ```
+- **Test Case 2 (Mismatched Delimiters):**
+  - **Input:**
+    ```text
+    Enter an expression: ([)]
+    ```
+  - **Output:**
+    ```text
+    Not Balanced
+    ```
+- **Test Case 3 (Premature Closing Delimiter):**
+  - **Input:**
+    ```text
+    Enter an expression: ]
+    ```
+  - **Output:**
+    ```text
+    Not Balanced
+    ```
+
+---
+
+### [conversions.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/conversions.cpp)
+
+#### Description
+An interactive, menu-driven expression notation conversion utility providing complete bidirectional transformations between Infix, Prefix (Polish), and Postfix (Reverse Polish) representations using stacks. Fully accounts for operator precedence (`^` > `*`, `/` > `+`, `-`), operator associativity (right-associative exponentiation `^`, left-associative for all others), and nested subexpressions enclosed in parentheses.
+
+#### Algorithm
+- **Operator Precedence & Identification:**
+  - `precedence(op)`: returns 3 for `^`, 2 for `*` and `/`, 1 for `+` and `-`, and -1 otherwise.
+  - `isOperator(ch)`: returns `true` for `+`, `-`, `*`, `/`, `^`.
+- **1. Infix to Postfix (`infixToPostfix`):**
+  1. Scan string left to right.
+  2. If operand (`isalnum`), append to output string `ans`.
+  3. If `'('`, push onto operator stack `st`.
+  4. If `')'`, pop operators from `st` to `ans` until `'('` is encountered; pop and discard `'('`.
+  5. If operator `ch`, pop from `st` to `ans` while `st.top() != '('` and `(precedence(st.top()) > precedence(ch) || (precedence(st.top()) == precedence(ch) && ch != '^'))`, then push `ch`.
+  6. Pop remaining operators from `st` to `ans`.
+- **2. Postfix to Infix (`postfixToInfix`):**
+  1. Scan left to right using `stack<string> st`.
+  2. If operand, push `string(1, ch)`.
+  3. If operator `ch`, pop `b = st.top()`, pop `a = st.top()`, push `"(" + a + ch + b + ")"`.
+  4. Return `st.top()`.
+- **3. Prefix to Infix (`prefixToInfix`):**
+  1. Scan right to left using `stack<string> st`.
+  2. If operand, push `string(1, ch)`.
+  3. If operator `ch`, pop `a = st.top()`, pop `b = st.top()`, push `"(" + a + ch + b + ")"`.
+  4. Return `st.top()`.
+- **4. Postfix to Prefix (`postfixToPrefix`):**
+  1. Scan left to right using `stack<string> st`.
+  2. For operator `ch`, pop `b`, pop `a`, push `ch + a + b`.
+  3. Return `st.top()`.
+- **5. Prefix to Postfix (`prefixToPostfix`):**
+  1. Scan right to left using `stack<string> st`.
+  2. For operator `ch`, pop `a`, pop `b`, push `a + b + ch`.
+  3. Return `st.top()`.
+- **6. Infix to Prefix (`infixToPrefix`):**
+  1. Transform infix to postfix via `infixToPostfix(s)`.
+  2. Transform resulting postfix to prefix via `postfixToPrefix(postfix)`.
+
+#### Complexity
+- **Time Complexity:**
+  - `infixToPostfix`: O(N) where N is the length of the expression.
+  - `postfixToInfix`, `prefixToInfix`, `postfixToPrefix`, `prefixToPostfix`: O(N) token processing; up to O(N^2) total runtime due to intermediate string concatenations constructing expressions of size O(N).
+  - `infixToPrefix`: O(N^2) composite execution.
+- **Space Complexity:** O(N) auxiliary space for operator and string stacks.
+
+#### Test Cases
+- **Test Case 1 (Infix to Postfix):**
 ## 4. Trees & Balanced Trees
 
 ### [BT.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/BT.cpp)
