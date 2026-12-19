@@ -1206,6 +1206,82 @@ An interactive, menu-driven expression notation conversion utility providing com
 
 #### Test Cases
 - **Test Case 1 (Infix to Postfix):**
+  - **Input:** Choice `1`, expression `(a+b)*(c-d)`
+  - **Output:**
+    ```text
+    Postfix: ab+cd-*
+    ```
+- **Test Case 2 (Postfix to Infix):**
+  - **Input:** Choice `3`, expression `ab+c*`
+  - **Output:**
+    ```text
+    Infix: ((a+b)*c)
+    ```
+- **Test Case 3 (Prefix to Postfix):**
+  - **Input:** Choice `6`, expression `*+abc`
+  - **Output:**
+    ```text
+    Postfix: ab+c*
+    ```
+
+---
+
+### [conversionsOfOrders.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/conversionsOfOrders.cpp)
+
+#### Description
+Implements expression notation conversion structured around expression tree traversal terminology (Inorder for Infix, Preorder for Prefix, and Postorder for Postfix). Demonstrates the direct string reversal and bracket inversion algorithm for Inorder-to-Preorder transformation without intermediate postfix generation, as well as stack-based prefix and postfix conversions.
+
+#### Algorithm
+- **1. Inorder Function (`inorder(s, choice)`):**
+  - **Choice 1 (Inorder to Postorder):** Standard Shunting-yard algorithm using operator stack `st` and precedence checking with right-associativity check for `^`.
+  - **Choice 2 (Inorder to Preorder - Direct Reversed Algorithm):**
+    1. Reverse input string `s`: `reverse(s.begin(), s.end())`.
+    2. Swap parentheses: replace `'('` with `')'` and `')'` with `'('`.
+    3. Run modified Shunting-yard: while `precedence(st.top()) > precedence(ch) || (precedence(st.top()) == precedence(ch) && ch == '^')`, pop to output `ans`, then push `ch`.
+    4. Pop remaining operators to `ans`.
+    5. Reverse the result: `reverse(ans.begin(), ans.end())` and return.
+- **2. Postorder Function (`postorder(s, choice)`):**
+  - Scan left to right using `stack<string> st`.
+  - On operator `ch`, pop operand `b` then operand `a`.
+  - If Choice 1 (to Inorder): push `"(" + a + ch + b + ")"`.
+  - If Choice 2 (to Preorder): push `string(1, ch) + a + b`.
+  - Return `st.top()`.
+- **3. Preorder Function (`preorder(s, choice)`):**
+  - Scan right to left using `stack<string> st`.
+  - On operator `ch`, pop operand `a` then operand `b`.
+  - If Choice 1 (to Inorder): push `"(" + a + ch + b + ")"`.
+  - If Choice 2 (to Postorder): push `a + b + ch`.
+  - Return `st.top()`.
+
+#### Complexity
+- **Time Complexity:**
+  - `inorder` (Choice 1 - to Postorder): O(N) linear time.
+  - `inorder` (Choice 2 - to Preorder): O(N) linear time (two string reversals + single scan).
+  - `postorder` / `preorder` conversions: O(N) token processing, O(N^2) overall string concatenation time.
+- **Space Complexity:** O(N) auxiliary space for operator and string stacks.
+
+#### Test Cases
+- **Test Case 1 (Inorder to Preorder):**
+  - **Input:** Choice `2`, expression `(a+b)*(c-d)`
+  - **Output:**
+    ```text
+    Preorder: *+ab-cd
+    ```
+- **Test Case 2 (Postorder to Preorder):**
+  - **Input:** Choice `4`, expression `ab+cd-*`
+  - **Output:**
+    ```text
+    Preorder: *+ab-cd
+    ```
+- **Test Case 3 (Preorder to Inorder):**
+  - **Input:** Choice `5`, expression `*+ab-cd`
+  - **Output:**
+    ```text
+    Inorder: ((a+b)*(c-d))
+    ```
+
+---
+
 ## 4. Trees & Balanced Trees
 
 ### [BT.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/BT.cpp)
