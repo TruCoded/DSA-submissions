@@ -1392,25 +1392,32 @@ Validates whether an interactively created binary tree satisfies both AVL tree c
 2. Every node is height-balanced, meaning the height difference between left and right subtrees is at most 1.
 
 #### Algorithm
-1. `height(root)`: Returns 1 + max(height(left), height(right)) (0 for `nullptr`).
-2. `isBST(root, minVal, maxVal)`: Validates that `root->data > minVal` and `root->data < maxVal`, recursively checking subtrees.
-3. `isAVL(root)`: Checks |height(left) - height(right)| <= 1 and recurses on both children.
-4. If both `isBST` and `isAVL` return `true`, tree is an AVL tree.
+1. `checkBST(root, min, maxValue)`: Recursively validates the strict BST invariant `min < root->key < maxValue`. Returns 1 if valid, 0 otherwise.
+2. `checkAVL(root)`: Calculates subtree heights bottom-up via post-order DFS. Computes `lh = checkAVL(root->left)` and `rh = checkAVL(root->right)`. If either child returns -1 or `|lh - rh| > 1`, it immediately returns -1 (unbalanced). Otherwise, returns `1 + max(lh, rh)`.
+3. In `main()`, the tree is declared an AVL tree if and only if `checkBST(...) && checkAVL(...) != -1`.
 
 #### Complexity
 - **Time Complexity:**
-  - `isBST`: O(N)
-  - `isAVL`: O(N^2) (re-calculates height at every node)
-  - Overall: O(N^2)
-- **Space Complexity:** O(H) call stack space where H is tree height.
+  - `checkBST`: O(N) (visits each node once)
+  - `checkAVL`: O(N) (single-pass bottom-up post-order DFS; avoids naive top-down height recalculation)
+  - Overall: O(N) linear time
+- **Space Complexity:** O(H) call stack space where H is tree height (O(log N) balanced, O(N) skewed).
 
 #### Test Cases
 - **Test Case 1 (Valid AVL):**
-  - **Input:** Root `2`, Left `1` (no children), Right `3` (no children)
-  - **Output:** `The tree is an AVL tree.`
+  - **Input:**
+    ```text
+    3
+    2 1 3
+    ```
+  - **Output:** `Tree is AVL Tree`
 - **Test Case 2 (Violates BST):**
-  - **Input:** Root `2`, Left `3`, Right `1`
-  - **Output:** `The tree is NOT an AVL tree.`
+  - **Input:**
+    ```text
+    3
+    2 3 1
+    ```
+  - **Output:** `Tree is NOT an AVL Tree`
 
 ---
 
