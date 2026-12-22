@@ -1423,7 +1423,7 @@ Validates whether an interactively created binary tree satisfies both AVL tree c
 
 ## 5. Heaps
 
-### [maxHeapify.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/maxHeapify.cpp)
+### [maxHeapify.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/maxHeapify.cpp)
 
 #### Description
 Implements the core Max-Heapify routine (`algo`) on a 1-based array representation of a binary tree. Given an index i whose left and right subtrees are valid max-heaps, it floats a[i] down until the heap property is satisfied.
@@ -1455,7 +1455,7 @@ Implements the core Max-Heapify routine (`algo`) on a 1-based array representati
 
 ---
 
-### [maxHeapBT.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/maxHeapBT.cpp)
+### [maxHeapBT.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/maxHeapBT.cpp)
 
 #### Description
 Constructs a node-based Binary Tree level-by-level using an `std::queue`, then transforms it into a Max Heap directly on the pointer-linked tree structure using a post-order `Build_Heap` and recursive `heapify`.
@@ -1493,7 +1493,7 @@ Constructs a node-based Binary Tree level-by-level using an `std::queue`, then t
 
 ## 6. Algorithmic Problems
 
-### [findDuplicate.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/findDuplicate.cpp)
+### [findDuplicate.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/findDuplicate.cpp)
 
 #### Description
 Finds the duplicate integer in an array of n + 1 integers where each integer is between 1 and n inclusive (LeetCode #287). Solves it in O(1) space without modifying the input array using Floyd's Tortoise and Hare (Cycle Detection) algorithm.
@@ -1522,7 +1522,7 @@ Finds the duplicate integer in an array of n + 1 integers where each integer is 
 
 ---
 
-### [kSmallestElements.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(1)/DSA-submissions-main/kSmallestElements.cpp)
+### [kSmallestElements.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/kSmallestElements.cpp)
 
 #### Description
 Finds and extracts the k smallest elements in an unsorted array using the iterative Quickselect algorithm based on Lomuto/Hoare partition. Once the pivot index matches k-1, all elements to its left are guaranteed to be the k smallest.
