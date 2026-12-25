@@ -61,9 +61,9 @@ A repository of Data Structures and Algorithms implementations in C++, containin
 
 ## Overview & Tech Stack
 
-- **Language:** C++ (C++11 / C++14 standard compliant)
-- **Standard Library:** Uses standard I/O streams (`<iostream>`, `<cstdio>`), STL containers (`<vector>`, `<queue>`, `<algorithm>`), and `<bits/stdc++.h>`.
-- **Focus Areas:** Elementary and Advanced Sorting, Linear Data Structures (Contiguous and Pointer-Based), Stack Applications (Parenthesis Matching, Infix/Prefix/Postfix Expression Conversions), Non-linear Data Structures (Hierarchical Trees, Self-balancing Trees, Priority Queues), and classic two-pointer / divide-and-conquer problem solving.
+- **Language:** C++ (C++11 / C++14 / C++17 compliant)
+- **Standard Library:** Standard I/O streams (`<iostream>`, `<cstdio>`), STL containers (`<vector>`, `<queue>`, `<stack>`, `<algorithm>`), and `<bits/stdc++.h>`.
+- **Focus Areas:** Elementary and Advanced Sorting (including Shell Sort & Linked List variants), Linear Data Structures (Contiguous and Pointer-Based), Stack Applications (Parenthesis Matching, Infix/Prefix/Postfix Expression Conversions), Non-linear Data Structures (Hierarchical Trees, Self-balancing Trees, Priority Queues), and classic two-pointer / divide-and-conquer problem solving.
 
 ---
 
@@ -871,26 +871,24 @@ Demonstrates fundamental list operations implemented on a fixed-size contiguous 
 ### [kthSmallestLL.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/kthSmallestLL.cpp)
 
 #### Description
-Finds the k-th smallest element in a Singly Linked List using the Quickselect algorithm applied via node pointers. Selects a pivot node, partitions the linked list around it, and narrows the search range based on the pivot's 0-indexed position.
+Finds the k-th smallest element in a Doubly Linked List (`prev` and `next` pointers) using the Quickselect algorithm with two-pointer Hoare-style partitioning (`start` moving forward and `end` moving backward).
 
 #### Algorithm
-1. Build linked list from N inputs.
-2. **Partition:**
-   - Choose `high->data` as pivot.
-   - Pointer `i = low`. For `j = low` to `high`:
-     - If `j->data <= pivot`, swap `i->data` and `j->data`, advance `i = i->next`.
-   - Swap `i->data` and `high->data`, return `i`.
-3. **Selectk (`selectk(head, k)`):**
-   - Calculate position of `pivotNode` using `getpos(head, pivotNode)`.
-   - If `pivotpos == k`, element is in position.
-   - If `pivotpos < k`, recurse on right range `low = pivotNode->next`.
-   - If `pivotpos > k`, move `high` to the node immediately before `pivotNode`.
-4. Traverse from `head` to index k-1 and print value.
+1. Build a Doubly Linked List from N inputs.
+2. **Partition (`Partition(low, i, high, j, pivotIndx)`):**
+   - Choose `low->data` as `pivot`.
+   - Advance `start` forward (`start = start->next`, `s++`) while `start->data <= pivot`, and move `end` backward (`end = end->prev`, `e--`) while `end->data > pivot`.
+   - While `s < e`, swap `start->data` and `end->data`; finally swap `low->data` with `end->data`, set `pivotIndx = e`, and return `end`.
+3. **Selectk (`Selectk(head, n, k)`):**
+   - If `pivotIndx == k`, element is in position.
+   - If `k < pivotIndx`, move `high = pivotNode->prev` and `h = pivotIndx - 1`.
+   - Otherwise, move `low = pivotNode->next` and `l = pivotIndx + 1`.
+4. Traverse from `head` to index `k - 1` and print `temp->data`.
 
 #### Complexity
 - **Time Complexity:**
-  - Best / Average Case: O(N) (Quickselect expected runtime)
-  - Worst Case: O(N^2) (unfavorable partitions in a singly linked list)
+  - Best / Average Case: O(N) (Quickselect expected runtime via O(1) `prev`/`next` pointer moves)
+  - Worst Case: O(N^2) (unfavorable pivot choices)
 - **Space Complexity:** O(1) auxiliary space.
 
 #### Test Cases
@@ -1229,35 +1227,21 @@ An interactive, menu-driven expression notation conversion utility providing com
 ### [conversionsOfOrders.cpp](file:///c:/Users/DELL/Downloads/DSA-submissions-main%20(4)/DSA-submissions-main/conversionsOfOrders.cpp)
 
 #### Description
-Implements expression notation conversion structured around expression tree traversal terminology (Inorder for Infix, Preorder for Prefix, and Postorder for Postfix). Demonstrates the direct string reversal and bracket inversion algorithm for Inorder-to-Preorder transformation without intermediate postfix generation, as well as stack-based prefix and postfix conversions.
+Implements expression notation conversion structured around expression tree traversal terminology (Inorder for Infix, Preorder for Prefix, and Postorder for Postfix), using six standalone stack-based conversion functions matching `conversions.cpp`.
 
 #### Algorithm
-- **1. Inorder Function (`inorder(s, choice)`):**
-  - **Choice 1 (Inorder to Postorder):** Standard Shunting-yard algorithm using operator stack `st` and precedence checking with right-associativity check for `^`.
-  - **Choice 2 (Inorder to Preorder - Direct Reversed Algorithm):**
-    1. Reverse input string `s`: `reverse(s.begin(), s.end())`.
-    2. Swap parentheses: replace `'('` with `')'` and `')'` with `'('`.
-    3. Run modified Shunting-yard: while `precedence(st.top()) > precedence(ch) || (precedence(st.top()) == precedence(ch) && ch == '^')`, pop to output `ans`, then push `ch`.
-    4. Pop remaining operators to `ans`.
-    5. Reverse the result: `reverse(ans.begin(), ans.end())` and return.
-- **2. Postorder Function (`postorder(s, choice)`):**
-  - Scan left to right using `stack<string> st`.
-  - On operator `ch`, pop operand `b` then operand `a`.
-  - If Choice 1 (to Inorder): push `"(" + a + ch + b + ")"`.
-  - If Choice 2 (to Preorder): push `string(1, ch) + a + b`.
-  - Return `st.top()`.
-- **3. Preorder Function (`preorder(s, choice)`):**
-  - Scan right to left using `stack<string> st`.
-  - On operator `ch`, pop operand `a` then operand `b`.
-  - If Choice 1 (to Inorder): push `"(" + a + ch + b + ")"`.
-  - If Choice 2 (to Postorder): push `a + b + ch`.
-  - Return `st.top()`.
+- **1. `inorderToPostorder(s)`:** Standard Shunting-yard algorithm using operator stack `st` with precedence and right-associativity check for `^`.
+- **2. `postorderToInorder(s)`:** Scan left to right using `stack<string> st`; on operator `ch`, pop `b` then `a`, and push `"(" + a + ch + b + ")"`.
+- **3. `preorderToInorder(s)`:** Scan right to left using `stack<string> st`; on operator `ch`, pop `a` then `b`, and push `"(" + a + ch + b + ")"`.
+- **4. `postorderToPreorder(s)`:** Scan left to right; pop `b` then `a`, and push `ch + a + b`.
+- **5. `preorderToPostorder(s)`:** Scan right to left; pop `a` then `b`, and push `a + b + ch`.
+- **6. `inorderToPreorder(s)`:** Chains `inorderToPostorder(s)` followed by `postorderToPreorder(postorder)`.
 
 #### Complexity
 - **Time Complexity:**
-  - `inorder` (Choice 1 - to Postorder): O(N) linear time.
-  - `inorder` (Choice 2 - to Preorder): O(N) linear time (two string reversals + single scan).
-  - `postorder` / `preorder` conversions: O(N) token processing, O(N^2) overall string concatenation time.
+  - `inorderToPostorder`: O(N) linear time.
+  - `postorderToInorder`, `preorderToInorder`, `postorderToPreorder`, `preorderToPostorder`: O(N) token processing, up to O(N^2) total string concatenation time.
+  - `inorderToPreorder`: O(N^2) composite execution.
 - **Space Complexity:** O(N) auxiliary space for operator and string stacks.
 
 #### Test Cases
